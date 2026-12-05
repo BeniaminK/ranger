@@ -152,10 +152,7 @@ class Bookmarks(FileManagerAware):
             else:
                 original = None
 
-            if key in real_dict:
-                real = real_dict[key]
-            else:
-                real = None
+            real = real_dict.get(key)
 
             # determine if there have been changes
             if current == original and current != real:

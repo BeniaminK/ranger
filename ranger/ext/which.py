@@ -13,6 +13,6 @@ def which(cmd):
         return shutil.which(cmd)
 
     try:
-        return check_output(["command", "-v", cmd])
+        return check_output(["/bin/sh", "-c", 'command -v "$1"', "sh", cmd])
     except CalledProcessError:
         return None

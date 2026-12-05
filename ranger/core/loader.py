@@ -183,7 +183,6 @@ class CommandLoader(  # pylint: disable=too-many-instance-attributes
         popenArgs=None,
     ):
         SignalDispatcher.__init__(self)
-        Loadable.__init__(self, self.generate(), descr)
         self.args = args
         self.silent = silent
         self.read = read
@@ -191,6 +190,7 @@ class CommandLoader(  # pylint: disable=too-many-instance-attributes
         self.input = input
         self.kill_on_pause = kill_on_pause
         self.popenArgs = popenArgs  # pylint: disable=invalid-name
+        Loadable.__init__(self, self.generate(), descr)
 
     def generate(self):
         # pylint: disable=too-many-branches,too-many-statements
